@@ -8,7 +8,7 @@ const sample = new URL("./bicycle.svg", import.meta.url).href;
 const runtime = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 const modelId = "Xenova/clip-vit-base-patch32";
 const revision = "6b7c523703ae26e39be4b03774966f8571c7f523";
-let task; let objectURL; let fileName; let running = false; let loadId = 0;
+let task; let objectURL; let fileName; let running = false; let loadId = 0; let pendingReadId = 0;
 
 function useSample() {
   if (objectURL) URL.revokeObjectURL(objectURL);
@@ -21,14 +21,20 @@ function useSample() {
 }
 $("sample").onclick = () => {
   loadId += 1;
+  pendingReadId = 0;
+  $("run").disabled = false;
   $("photo").value = "";
   useSample();
   status.textContent = "Sample restored. Choose Compare labels.";
 };
 $("photo").onchange = async event => {
-  const id = ++loadId;
   const file = event.target.files[0];
   if (!file) return;
+  const id = ++loadId;
+  pendingReadId = id;
+  $("run").disabled = true;
+  results.replaceChildren();
+  status.textContent = "Reading your selected image…";
   let candidate;
   try {
     validateImage(file);
@@ -50,10 +56,14 @@ $("photo").onchange = async event => {
   } catch (error) {
     if (id === loadId) {
       $("photo").value = "";
-      status.textContent = error?.message || "Could not read that image.";
+      status.textContent = (error?.message || "Could not read that image.") + " The previous picture is still shown.";
     }
   } finally {
     if (candidate) URL.revokeObjectURL(candidate);
+    if (pendingReadId === id) {
+      pendingReadId = 0;
+      $("run").disabled = false;
+    }
   }
 };
 $("labels").oninput = () => {
@@ -97,11 +107,14 @@ function render(rows) {
 $("compare").onsubmit = async event => {
   event.preventDefault();
   if (running) return;
+  if (pendingReadId) {
+    status.textContent = "Reading your selected image…";
+    return;
+  }
   let labels;
   try { labels = parseLabels($("labels").value); }
   catch (error) { status.textContent = error.message; return; }
   running = true;
-  loadId += 1;
   results.replaceChildren();
   const controls = [$("photo"), $("sample"), $("labels"), $("run")];
   controls.forEach(node => { node.disabled = true; });
