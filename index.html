@@ -1,5 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Tiles</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><header><h1>Pitch Tiles</h1><p>Draw an eight-beat melody. Pick one pitch per column, or tap the selected tile to leave a rest.</p></header>
-<div id="board" aria-label="Pitch editor"></div><p id="caption" aria-live="polite"></p>
-<section aria-label="Playback"><button id="play">Play melody</button><label>Tempo <select id="tempo"><option>90</option><option selected>120</option><option>150</option></select> BPM</label><button id="restore">Restore motif</button></section>
-<p role="status" id="status"></p></main><script type="module" src="./app.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1c1c">
+  <title>Pitch Tiles</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Pitch Tiles</h1>
+      <p>Draw an eight-beat melody. Pick one pitch per column or tap it again to leave a rest.</p>
+    </header>
+
+    <section class="sequencer" aria-label="Melody sequencer">
+      <div class="transport" role="group" aria-label="Playback">
+        <button id="play"><span aria-hidden="true">▶</span> Play melody</button>
+        <label class="tempo">Tempo
+          <select id="tempo">
+            <option>90</option>
+            <option selected>120</option>
+            <option>150</option>
+          </select>
+          <span>BPM</span>
+        </label>
+        <button id="restore">Restore motif</button>
+      </div>
+      <div id="board" class="board" role="group" aria-label="Pitch editor"></div>
+      <div class="readout">
+        <h2>Sequence</h2>
+        <p id="caption" aria-live="polite"></p>
+      </div>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

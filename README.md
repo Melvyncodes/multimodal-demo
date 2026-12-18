@@ -9,3 +9,9 @@ score.mjs maps each row to a frequency, keeps rests in time and converts beats p
 
 ## References
 [Chrome Music Lab](https://github.com/googlecreativelab/chrome-music-lab) informed the visual pitch-by-time editor and immediate experimentation. The [Web Audio specification](https://webaudio.github.io/web-audio-api/) informed scheduled oscillator playback and gain envelopes. The motif, interface, implementation and text were created for this project.
+
+## Visual references
+
+[Draw.Audio](https://draw.audio/) uses DM Sans and JetBrains Mono. Its published theme defines a charcoal canvas (`#1c1c1c`) and a bright blue accent (`#3cabff`). Pitch Tiles uses those two colors and typefaces, with the blue reserved for playable notes and the main playback button. The grid surfaces and borders use lighter neutrals so empty tiles are still visible. The fonts are served locally under their SIL Open Font Licenses in `fonts/`.
+
+[Groovie by Maxime Chevalier-Boisvert](https://maximecb.github.io/groovie/) uses a dark step grid and separates tempo and playback controls from pattern editing. Pitch Tiles adapts that grouping to its smaller eight-beat melody and gives each four-beat group a visible starting column. The [Ableton Learning Music beat lesson](https://learningmusic.ableton.com/make-beats/make-beats.html) reinforced the direct interaction of adding and clearing notes by pressing cells.
