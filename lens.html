@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Lens · Image + text ranking</title>
+<meta name="description" content="Compare one image to your labels using CLIP locally in your browser.">
+<link rel="stylesheet" href="./lens.css">
+<script type="module" src="./lens.mjs"></script>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">MULTIMODAL LAB / 01</div>
+<h1>Label Lens</h1>
+<p>One image. Your candidate labels. See which descriptions a vision-language model ranks highest.</p>
+</header>
+<noscript><p>Enable JavaScript to run CLIP in your browser.</p></noscript>
+<div class="grid">
+<section aria-labelledby="preview-title">
+<h2 id="preview-title">1. Inspect an image</h2>
+<figure>
+<img id="preview" src="./bicycle.svg" alt="Sample: an illustration of a bicycle" width="480" height="320">
+<figcaption id="detail">Bundled bicycle illustration</figcaption>
+</figure>
+<label for="photo">Or choose your own image</label>
+<input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+<p class="help">PNG, JPEG, or WebP, up to 8 MiB.</p>
+<button id="sample" type="button" class="secondary">Restore sample</button>
+</section>
+<section aria-labelledby="analysis-title">
+<h2 id="analysis-title">2. Compare descriptions</h2>
+<form id="compare">
+<label for="labels">Two to six labels, one per line</label>
+<textarea id="labels" rows="5" maxlength="500" spellcheck="false" required aria-describedby="tip">a bicycle
+a car
+a cup of coffee</textarea>
+<p id="tip" class="help">Scores compare only the labels you enter; they aren’t confidence that a label is correct.</p>
+<button type="submit" id="run">Compare labels</button>
+</form>
+<p id="status" class="status" role="status" aria-live="polite">Ready. The first run downloads about 154 MB of model weights; use Wi-Fi if data is limited.</p>
+<ol id="result" class="results"></ol>
+</section>
+</div>
+<footer><p>CLIP runs here in your browser; your image and labels aren’t sent to an inference server. The library and model files download from public hosts. Use for exploration, not sensitive decisions.</p>
+<p><a href="https://github.com/Melvyncodes/multimodal-demo">Source and limitations</a> · <a href="./">Pitch Tiles, the original audio demo</a></p></footer>
+</main></body></html>
