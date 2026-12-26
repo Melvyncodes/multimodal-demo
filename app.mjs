@@ -64,3 +64,20 @@ play.onclick = async () => {
   }
 };
 render();
+
+board.addEventListener('keydown',event=>{
+ const cell=event.target.closest('button[data-step]');
+ if(!cell||event.ctrlKey||event.metaKey||event.altKey)return;
+ let row=Number(cell.dataset.row),step=Number(cell.dataset.step);
+ switch(event.key){
+  case 'ArrowLeft': step--;break;
+  case 'ArrowRight': step++;break;
+  case 'ArrowUp': row--;break;
+  case 'ArrowDown': row++;break;
+  case 'Home': step=0;break;
+  case 'End': step=motif.length-1;break;
+  default:return;
+ }
+ event.preventDefault();
+ board.querySelector('button[data-step="'+step+'"][data-row="'+row+'"]')?.focus();
+});
